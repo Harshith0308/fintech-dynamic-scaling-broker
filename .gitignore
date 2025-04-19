@@ -1,0 +1,42 @@
+# Compiled class files
+*.class
+
+# Build output
+bin/
+build/
+out/
+target/
+
+# Package files
+*.jar
+*.war
+*.ear
+!lib/*.jar
+
+# Logs (keep the curated simulation results, ignore stray runtime logs)
+*.log
+
+# IDE / editor
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+*.swp
+
+# Claude Code workspace
+.claude/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary office lock files
+~$*.docx
+~$*.pptx
+
+# Course deliverables kept local only (not published)
+*.docx
+*.pptx
