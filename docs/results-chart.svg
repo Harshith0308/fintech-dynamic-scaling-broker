@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="760" height="420" fill="#ffffff"/>
+  <text x="380" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#1b2a4a">Average Execution Time per Scenario</text>
+  <text x="380" y="60" text-anchor="middle" font-size="13" fill="#5a6b85">5,000 cloudlets · 4 datacenters · lower is better</text>
+
+  <!-- Axes -->
+  <line x1="110" y1="110" x2="110" y2="330" stroke="#cdd5e0" stroke-width="2"/>
+  <line x1="110" y1="330" x2="690" y2="330" stroke="#cdd5e0" stroke-width="2"/>
+
+  <!-- Y gridlines + labels (0..160s) -->
+  <g font-size="12" fill="#8895a7">
+    <line x1="110" y1="330" x2="690" y2="330" stroke="#eef1f5"/>
+    <text x="100" y="334" text-anchor="end">0</text>
+    <line x1="110" y1="275" x2="690" y2="275" stroke="#eef1f5"/>
+    <text x="100" y="279" text-anchor="end">40</text>
+    <line x1="110" y1="220" x2="690" y2="220" stroke="#eef1f5"/>
+    <text x="100" y="224" text-anchor="end">80</text>
+    <line x1="110" y1="165" x2="690" y2="165" stroke="#eef1f5"/>
+    <text x="100" y="169" text-anchor="end">120</text>
+    <line x1="110" y1="110" x2="690" y2="110" stroke="#eef1f5"/>
+    <text x="100" y="114" text-anchor="end">160</text>
+  </g>
+  <text x="40" y="220" text-anchor="middle" font-size="13" fill="#5a6b85" transform="rotate(-90 40 220)">Avg execution time (s)</text>
+
+  <!-- Bars: scale 1s = 1.375px (160s -> 220px). y = 330 - value*1.375 -->
+  <!-- Baseline 136s -> height 187 -->
+  <rect x="170" y="143" width="110" height="187" rx="4" fill="#6c7a92"/>
+  <text x="225" y="133" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2a4a">136 s</text>
+  <text x="225" y="352" text-anchor="middle" font-size="14" fill="#3a4a63">Baseline</text>
+
+  <!-- Failure 136s -> height 187 -->
+  <rect x="340" y="143" width="110" height="187" rx="4" fill="#c98a3a"/>
+  <text x="395" y="133" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2a4a">136 s</text>
+  <text x="395" y="352" text-anchor="middle" font-size="14" fill="#3a4a63">Failure</text>
+  <text x="395" y="370" text-anchor="middle" font-size="11" fill="#8895a7">(5 VMs down)</text>
+
+  <!-- Optimized 118.96s -> height 163.6 -->
+  <rect x="510" y="166" width="110" height="164" rx="4" fill="#2e9e6b"/>
+  <text x="565" y="156" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2a4a">119 s</text>
+  <text x="565" y="352" text-anchor="middle" font-size="14" fill="#3a4a63">Optimized</text>
+
+  <!-- Improvement annotation -->
+  <text x="565" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">-12.5%</text>
+</svg>

@@ -12,6 +12,30 @@ scenario.
 
 ---
 
+## Architecture
+
+The simulation reproduces the full lifecycle of a trade order — from workload
+generation, through broker-level routing and optimization, down to VM
+allocation and execution across four geo-distributed data centers. The diagram
+below maps each stage to the actual CloudSim classes and methods used in the
+code.
+
+![Dynamic Scaling Broker architecture](docs/architecture.png)
+
+**Event flow (top to bottom):**
+
+1. **Workload generation** — `createCloudlets()` builds 5,000 trade orders:
+   1,000 short VIP trades (length 10,000 MI) and 4,000 long retail trades
+   (length 40,000 MI).
+2. **Broker** — `DatacenterBroker` receives the cloudlets; the optimized run
+   applies a shortest-job-first sort so VIP trades reach VMs first.
+3. **Scheduling & allocation** — `VmAllocationPolicySimple` maps VMs to hosts,
+   `CloudletSchedulerSpaceShared` runs one cloudlet per PE, and
+   `VmSchedulerTimeShared` shares each host's processing elements.
+4. **Infrastructure** — four data centers (`DC_NYSE`, `DC_London`, `DC_Tokyo`,
+   `DC_Singapore`), each with 10 dual-core hosts and 20 VMs (80 VMs total; 75 in
+   the failure scenario).
+
 ## Problem
 
 A global trading platform receives two classes of work:
@@ -55,6 +79,8 @@ Measured from the runs captured in [`Simulation Logs/`](Simulation%20Logs):
 | VIP SLA met (< 50 s)  | 1000 / 1000 | 1000 / 1000 | 1000 / 1000 |
 | Retail SLA met (<200s)| 4000 / 4000 | 4000 / 4000 | 4000 / 4000 |
 
+![Average execution time per scenario](docs/results-chart.svg)
+
 **Takeaway:** the optimized broker cuts average execution time by **~12.5%**
 (136 s → 119 s) while keeping every VIP and retail SLA satisfied, and the
 failure scenario shows the workload still completes when 5 VMs are lost.
@@ -71,6 +97,7 @@ failure scenario shows the workload still completes when 5 VMs are lost.
 │   ├── baseline_output.txt
 │   ├── failure_output.txt
 │   └── optimized_output.txt
+├── docs/                          # Architecture diagram, charts, screenshots
 ├── LICENSE
 └── README.md
 ```
@@ -103,6 +130,29 @@ On Windows, use `;` instead of `:` as the classpath separator.
 
 Each run prints a per-cloudlet trace plus a summary block; reference outputs are
 saved under [`Simulation Logs/`](Simulation%20Logs) for comparison.
+
+## Simulation running
+
+CloudSim is a console-based discrete-event simulator — there is no GUI. Each
+scenario is launched from the IDE and writes a per-cloudlet trace followed by a
+`SUMMARY` block to the console. The screenshots below show the three scenarios
+executing in Eclipse, with the summary metrics visible at the bottom of each run.
+
+**Baseline — 80 uniform VMs, `SpaceShared` scheduling**
+
+![Baseline scenario running in Eclipse](docs/screenshot-baseline.png)
+
+**Failure — 75 VMs (5 crashed), resilience check**
+
+![Failure scenario running in Eclipse](docs/screenshot-failure.png)
+
+**Optimized — priority sort + tiered VM pool**
+
+![Optimized scenario running in Eclipse](docs/screenshot-optimized.png)
+
+The console summary for each run reports total cloudlets, average/max execution
+time, VIP and retail SLA attainment, and SLA violations — the same metrics
+charted in [Results](#results) above.
 
 ## Tech stack
 
