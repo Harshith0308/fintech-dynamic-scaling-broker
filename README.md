@@ -1,5 +1,10 @@
 # FinTech Dynamic Scaling Broker — CloudSim Simulation
 
+![Java](https://img.shields.io/badge/Java-CloudSim_3.0.3-ED8B00?logo=openjdk&logoColor=white)
+![Simulation](https://img.shields.io/badge/discrete--event-simulation-blue)
+![Scenarios](https://img.shields.io/badge/scenarios-baseline_%7C_optimized_%7C_node--failure-informational)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+
 A CloudSim-based study of how a cloud broker schedules latency-sensitive
 financial-trading workloads across four geo-distributed data centers. The
 project models a FinTech platform that must keep **VIP trades** fast while
